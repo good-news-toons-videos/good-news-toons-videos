@@ -11,7 +11,7 @@ FONT_BLACK = "/usr/share/fonts/opentype/inter/InterDisplay-Black.otf"
 FONT_XB = "/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf"
 _fc = {}
 def font(size, path=FONT_BLACK):
-    k = (path, size)
+    k = (path, size, SS)
     if k not in _fc:
         _fc[k] = ImageFont.truetype(path, int(size * SS))
     return _fc[k]
@@ -123,6 +123,22 @@ def caption_pick(chunks, t):
     return cur
 
 
+CAPTION_HL = False          # ep011+: highlight one key word per caption chunk (numbers first, else the longest word)
+CAPTION_HL_COL = (255, 214, 60)
+_STOP = set("the a an and of to in on for with from that this they their them its it's his her he she was were is are be been by at as or but so then than very just about more".split())
+
+
+def _hl_index(words):
+    for i, w_ in enumerate(words):
+        if any(ch.isdigit() for ch in w_): return i
+    best, bi = 0, None
+    for i, w_ in enumerate(words):
+        core = "".join(ch for ch in w_ if ch.isalpha())
+        if core.lower() in _STOP or len(core) < 5: continue
+        if len(core) > best: best, bi = len(core), i
+    return bi
+
+
 def draw_caption_1x(img, chunks, t):
     """draw the caption straight onto a finished 1080x1920 RGB frame (after camera moves and crossfades)"""
     cur = caption_pick(chunks, t)
@@ -138,7 +154,17 @@ def draw_caption_1x(img, chunks, t):
         f = ImageFont.truetype(FONT_BLACK, int(size * CAPTION_MAXW / (bb[2] - bb[0])))
         bb = d.textbbox((0, 0), s, font=f, stroke_width=9)
     w, h = bb[2] - bb[0], bb[3] - bb[1]
-    d.text((CAPTION_X - w / 2 - bb[0], CAPTION_Y - h / 2 - bb[1]), s, font=f, fill=C["white"], stroke_width=9, stroke_fill=C["ink"])
+    x0, y0 = CAPTION_X - w / 2 - bb[0], CAPTION_Y - h / 2 - bb[1]
+    if not CAPTION_HL:
+        d.text((x0, y0), s, font=f, fill=C["white"], stroke_width=9, stroke_fill=C["ink"])
+        return
+    words = s.split(" ")
+    hi = _hl_index(words)
+    x = x0
+    for i, w_ in enumerate(words):
+        piece = w_ + (" " if i < len(words) - 1 else "")
+        d.text((x, y0), w_, font=f, fill=CAPTION_HL_COL if i == hi else C["white"], stroke_width=9, stroke_fill=C["ink"])
+        x += d.textlength(piece, font=f)
 
 
 def draw_caption(img, chunks, t, y=None):
