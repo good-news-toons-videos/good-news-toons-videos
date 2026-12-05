@@ -9,3 +9,10 @@
 | 2026-11-28 | ep015 | #16 The Verbatim Question | 47.6 | Where do 1-ton walruses go when ice melts? |
 | 2026-11-28 | ep016 | #13 Before And After | 44.0 | This market sat empty for over 30 years. |
 | 2026-11-28 | ep017 | #23 The Statistic | 59.6 | Only 23 of these birds were left. |
+| 2026-12-05 | ep018 | #16 The Verbatim Question | 30.0 | Where do baby manta rays grow up? |
+| 2026-12-05 | ep019 | #16 The Verbatim Question | 50.6 | Where are 2.8 billion stars? One spacecraft knows. |
+| 2026-12-05 | ep020 | #17 Head To Head | 59.6 | Battery cars versus petrol. Europe picked a winner. |
+| 2026-12-05 | ep021 | #13 Before And After | 59.6 | Wellington lost its wild kiwi 150 years ago. |
+| 2026-12-05 | ep022 | #23 The Statistic | 59.0 | This germ once put 1.5 billion people at risk. |
+| 2026-12-05 | ep023 | #23 The Statistic | 47.6 | These birds are 40,000 years old, and tiny. |
+| 2026-12-05 | ep024 | #23 The Statistic | 47.6 | 228 wildlife species just got a new sanctuary. |
