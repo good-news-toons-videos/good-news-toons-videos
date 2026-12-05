@@ -51,6 +51,9 @@ and offer to save a copy there.
   **Measured 2026-11-28 (ep011, Jessica voice): 165 words / 60.98 s of speech = 162 wpm.
   Use `beats.py --wpm 162`.** (ep012-ep017 ran 150-158 wpm on number-heavy scripts;
   beats.py's estimate came out about 1 s short per hook line, so keep hooks to ~7 words.)
+  **Re-measured 2026-12-05 (ep018-ep024, 7 voiceovers): 1,058 words / 437.6 s of trimmed speech = 145 wpm
+  (range 139-157). Use `beats.py --wpm 145`.** beats.py does not count the 0.55 s gaps between lines, so its
+  "under target" warning reads ~5.5 s short; trust the rendered length.
 - **Length:** every episode is 65-75 seconds (never 61 or under) so it
   qualifies for TikTok Creator Rewards. This overrides the pack's generic
   "15-45 seconds" advice. Use `beats.py --target 70`.

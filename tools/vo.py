@@ -8,7 +8,7 @@ usage: python3 tools/vo.py ep011
 import json, os, subprocess, sys
 import numpy as np
 
-PAUSE, END, SR = 0.55, 0.6, 48000
+PAUSE, END, SR = float(os.environ.get("VO_PAUSE", 0.55)), 0.6, 48000
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
