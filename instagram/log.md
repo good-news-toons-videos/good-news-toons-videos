@@ -16,3 +16,10 @@
 | 2026-12-05 | ep022 | #23 The Statistic | 59.0 | This germ once put 1.5 billion people at risk. |
 | 2026-12-05 | ep023 | #23 The Statistic | 47.6 | These birds are 40,000 years old, and tiny. |
 | 2026-12-05 | ep024 | #23 The Statistic | 47.6 | 228 wildlife species just got a new sanctuary. |
+| 2026-12-12 | ep025 | #23 The Statistic | 59.6 | Only 15,000 of these giants remained. |
+| 2026-12-12 | ep026 | #18 Cold Open Demo | 50.6 | Two spacecraft just split up at Mercury. |
+| 2026-12-12 | ep027 | #22 Contrarian Flip | 44.4 | Rudolph isn't the only deer that glows. |
+| 2026-12-12 | ep028 | #17 Head To Head | 44.4 | Freezing breast tumors versus surgery. |
+| 2026-12-12 | ep029 | #23 The Statistic | 47.6 | This snake waited 57 years. |
+| 2026-12-12 | ep030 | #21 Mid-Sentence Start | 44.4 | These elephants wouldn't stop calling. |
+| 2026-12-12 | ep031 | #17 Head To Head | 59.6 | Texas just beat California at solar. |
