@@ -58,6 +58,9 @@ and offer to save a copy there.
   (range 142-172; the deer script ran 172). Use `beats.py --wpm 150`.** Two first-take scripts of ~800 characters
   came back at only ~52 s of speech and had to be re-voiced longer: keep non-promo scripts at 850-910 characters
   and promo scripts at 880-910 (the 2.6 s card alone does not rescue a short read).
+  **Re-measured 2026-12-19 (ep032-ep038, 7 voiceovers): 1,101 words / 463.8 s of trimmed speech = 142 wpm
+  (range 128-160; number-heavy scripts ran slowest). Use `beats.py --wpm 142`.** 912-919-character scripts ran long
+  (~72 s of speech); aim 860-900 characters.
 - **Length:** every episode is 65-75 seconds (never 61 or under) so it
   qualifies for TikTok Creator Rewards. This overrides the pack's generic
   "15-45 seconds" advice. Use `beats.py --target 70`.

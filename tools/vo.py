@@ -9,11 +9,12 @@ import json, os, subprocess, sys
 import numpy as np
 
 PAUSE, END, SR = float(os.environ.get("VO_PAUSE", 0.55)), 0.6, 48000
+TEMPO = float(os.environ.get("VO_TEMPO", 1.0))   # >1 speeds speech up slightly (pitch kept) when a read runs long; keep <= 1.05
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def load(path):
-    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", path, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"],
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", path] + (["-af", f"atempo={TEMPO}"] if TEMPO != 1.0 else []) + ["-ac", "1", "-ar", str(SR), "-f", "f32le", "-"],
                          capture_output=True, check=True).stdout
     return np.frombuffer(raw, np.float32).copy()
 

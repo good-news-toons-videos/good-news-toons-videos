@@ -516,12 +516,13 @@ def promo_card_scene(hero=None):
             sc = pop(prog(lt, 0.15, 0.4))
             name = "HappyTails Emporium"
             size = 84
-            while text_w(name, size) > 700: size -= 2
-            sticker(im, 465, 1130, name, size, STORE["orange"], fg=C["white"], scale=sc, rot=-2)
+            # Dec 19 2026: centred right of the mascot's corner (x 60-230, y 1200-1400) and still left of x=850
+            while text_w(name, size) > 560: size -= 2
+            sticker(im, 555, 1130, name, size, STORE["orange"], fg=C["white"], scale=sc, rot=-2)
             url = "happytailsemporium.store"
             us = 60
-            while text_w(url, us) > 700: us -= 2
-            sticker(im, 465, 1300, url, us, C["white"], fg=STORE["ink"], scale=pop(prog(lt, 0.5, 0.4)), rot=1)
+            while text_w(url, us) > 560: us -= 2
+            sticker(im, 555, 1300, url, us, C["white"], fg=STORE["ink"], scale=pop(prog(lt, 0.5, 0.4)), rot=1)
             dd = ImageDraw.Draw(im)
             if lt > 0.9:
                 dd2 = dd

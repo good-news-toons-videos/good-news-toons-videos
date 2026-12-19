@@ -155,7 +155,7 @@ def _shot2(i, t):
     return _finish(img, (t - a) / max(0.01, b - a))
 
 
-def _frame2(t, loop=True):
+def _frame2(t, loop=True, mascot=True):
     c = _CTX
     bnd = c["bounds"]
     i = 0
@@ -166,13 +166,19 @@ def _frame2(t, loop=True):
     if i > 0 and lt < XFADE:
         prev = _shot2(i - 1, t)
         cur = Image.blend(prev, cur, ease_in_out(lt / XFADE))
-    if c["captions"]:
-        draw_caption_1x(cur, c["chunks"], t)
     if loop and t > c["total"] - LOOP_BLEND:
         f0 = _CTX.get("_f0")
         if f0 is None:
-            f0 = _CTX["_f0"] = _frame2(0.0, loop=False)
-        cur = Image.blend(cur, f0, ease_in_out((t - (c["total"] - LOOP_BLEND)) / LOOP_BLEND))
+            f0 = _CTX["_f0"] = _frame2(0.0, loop=False, mascot=False)
+        # QA Dec 19 2026: reach 100% frame 0 ON the last frame (it stopped at ~90%, leaving a ghost that popped at the seam)
+        last = (round(c["total"] * FPS) - 1) / FPS
+        cur = Image.blend(cur, f0, ease_in_out((t - (c["total"] - LOOP_BLEND)) / max(0.05, last - (c["total"] - LOOP_BLEND))))
+    if mascot and c.get("mascot"):
+        # drawn after crossfades and the loop blend (never ghosts), before captions (never covers them)
+        import mascot as _mascot
+        _mascot.draw(cur, c["mascot"], t, c["total"])
+    if c["captions"] and mascot:
+        draw_caption_1x(cur, c["chunks"], t)
     return cur
 
 
@@ -201,7 +207,7 @@ def sfx_events(starts, extra=(), card_at=None):
     return ev
 
 
-def run2(ep, slug, lines, scenes, sfx=(), promo_card=None, seed=0):
+def run2(ep, slug, lines, scenes, sfx=(), promo_card=None, seed=0, mascot=None):
     """scenes: one function per line (+ one extra for the promo card when promo_card is given).
     Timing comes from out/<ep>/timing.json written by tools/vo.py."""
     _toon.CAPTION_HL = True
@@ -219,7 +225,9 @@ def run2(ep, slug, lines, scenes, sfx=(), promo_card=None, seed=0):
         sc.append(promo_card)
     assert len(sc) == len(marks), (len(sc), len(marks))
     bounds = [(marks[k], marks[k + 1] if k + 1 < len(marks) else total) for k in range(len(marks))]
-    _CTX.update(starts=starts, total=total, scenes=sc, bounds=bounds, captions=True,
+    if callable(mascot):        # mascot(starts, total) -> track, so tracks can be written against the line timings
+        mascot = mascot(starts, total)
+    _CTX.update(starts=starts, total=total, scenes=sc, bounds=bounds, captions=True, mascot=mascot,
                 chunks=caption_chunks(lines, starts, durs, max_words=3), out=out)
     _CTX.pop("_f0", None)
     cmd = sys.argv[1] if len(sys.argv) > 1 else "all"

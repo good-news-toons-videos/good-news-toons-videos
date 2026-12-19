@@ -24,6 +24,8 @@ YouTube Shorts and TikTok are the money platforms; every episode must qualify on
 - **Measured Dec 5 2026 (ep018-ep024):** Jessica actually ran ~13-14 chars/s and ~145 wpm after trimming, so 820-880 characters landed at 64.7-71.1 s with pauses (+2.6 s for promo cards). Aim ~850-900 characters; a 950+ character script would run past 75 s. If an episode lands just under 65 s, re-run `VO_PAUSE=0.63 python3 tools/vo.py epNNN` (longer gaps between lines) instead of buying a new voiceover. Every voiceover still cost 14 credits.
 - **Measured Dec 12 2026 (ep025-ep031):** Jessica ran faster this week (153 wpm average, ~14.5 chars/s): two ~800-character scripts came back at ~52 s of speech and had to be re-voiced (+28 credits). Write 850-910 characters for every episode (promo ones included), then check `timing.json` before building: total must be >= 65 s without the card. Phonetic spellings in the VO lines only (captions keep the real spelling): "say whale" for sei, "Beppi Colombo", "Mee-oh", "M-P-O", "Poo Wua", "Seet-lahl-TEH-petl".
 - Reusable characters/props per subject live in `tools/cast_*.py` (manta + lagoon, space/Gaia, cars + petrol pump, kiwi + NZ hills, health icons, cave + ivory figurines, outback + bilby/numbat/dingo; Dec 12 2026 added: `cast_whale` (sei whale, ocean sets, ships, Red List bar), `cast_mercury` (BepiColombo MPO/Mio, Mercury, Sun, flyby path, dish), `cast_deer` (white-tailed deer with UV glow, forest day/dusk/uv, UV lamp in hand), `cast_clinic` (clinic, female doctor `draw_doctor`, patient `draw_seated`/`draw_woman`, ultrasound, ice-ball tissue disc, doors, Brazil map), `cast_snake` (garter snake, specimen jars, cloud forest, name tag), `cast_elephant` (Asian elephant + calf, rangers, drone, crevice, Thailand map), `cast_solar` (panel characters, state shapes, podium + crown, odometer, share bar)). Render episodes one at a time (two `all` renders at once can run the 7 GB container out of memory; `scene N` + `join` recovers).
+- **Measured Dec 19 2026 (ep032-ep038):** 1,101 words / 463.8 s of trimmed speech = 142 wpm (range 128-160); 866-926-character scripts ran 62-72 s of speech. Two reads (919 and 912 chars) ran long (77.6 s / 76.5 s with pauses): `VO_TEMPO=1.04 VO_PAUSE=0.45 python3 tools/vo.py epNNN` (pitch-preserving 4% speed-up, shorter gaps) brought them to 74.1 s / 73.1 s without buying a new read. Aim 860-900 characters; check timing.json before building. Every voiceover cost 14 credits.
+- Shared helpers from Dec 19 2026: `tools/epcommon.py` (`st()` safe sticker, `mascot_track()`, `calendar()`, `sparkles()`, `draw_us()`), new casts `cast_shrew`, `cast_dog`, `cast_roman`, `cast_water`, `cast_food`, `cast_tablet`, `cast_wind`.
 - Humor: a light, kind joke/pun/visual gag in roughly 2–3 of 7 episodes; never about real people or undercutting a serious story; never changes facts.
 - Voiceover: `vidiq_voiceover_generate` with `voiceId` `cgSgspJ2msm6clMCkdW9` (Jessica, playful/bright/warm), passing `scriptLines` (one line per scene). It returns per-line `startSeconds`/`durationSeconds` and a joined `audioUrl` (~28 credits each).
 - Download with `curl -sS -o vo.mp3 <audioUrl>` (assets.vidiq.com is allowlisted).
@@ -52,6 +54,30 @@ YouTube Shorts and TikTok are the money platforms; every episode must qualify on
 - **Store promo (2 episodes a week, owner request Nov 24 2026; domain updated Nov 25):** pass `promo_card=promo_card_scene(hero_fn)` to `run2` to append the 2.6 s HappyTails Emporium end card (store name + happytailsemporium.store in the store palette, no discount in the video). Only on upbeat stories, never two days in a row unless the owner says otherwise. Captions get one promo line above the hashtags ending "link in bio" (never a URL); the YouTube description gets the clickable https://happytailsemporium.store line above the "Good News Toons:" sign-off; TikTok `brandOrganic: true` on those 2 posts only. Never invent discounts.
 - Check before rendering: contact sheet + fixes; nothing important below y≈1550 or right of x≈850.
 - **Continuity check (Dec 12 2026):** a named real person keeps one look in every shot (ep028's Dr. Sanvido is a woman: `draw_doctor(long_hair=True)` everywhere); hook sticker must be visible on frame 0 (`at=-0.3`); after the draft render, read `checks.py jank`'s "frames with ~no motion" count and add motes/pulses to any shot that holds still for 3+ s.
+
+## Mascot (owner rule, Dec 14 2026; strengthened Dec 16 2026)
+- EVERY episode includes the owner's recurring mascot (small orange sprout creature), drawn ONLY by `tools/pip.py`, a
+  verbatim copy of the `pip-mascot` skill's pip.py (at the start of every run compare it with the skill and restore it
+  verbatim if it differs; never redraw it or change its colours/shape).
+- It is a silent, unnamed sidekick: never say or write its name in narration, on-screen text, captions, titles,
+  descriptions or hashtags.
+- `tools/mascot.py` composites it on every frame (after crossfades and the loop blend, before captions). Episodes pass
+  `mascot=MASCOT` to `run2`, usually `epcommon.mascot_track(starts, total, mids=[...])`: wave on frame 0 + point at the
+  hook, hop out; hop in for 1-2 mid-story beats (react/point/cheer); hop in on the follow line, cheer, then wave in the
+  frame-0 spot so the loop is seamless. Entrances/exits are hops from the left edge; pose swaps dissolve through a blink.
+- Home spot x=135, y=1392 (feet), scale 0.72: above the captions, out of the bottom 20% and the right edge.
+- Before the final render check the contact sheet: mascot in the intro, a mid-story beat and the ending, matching
+  `refs/characters/mascot.png`. Record `mascot: yes` in EPISODES.md.
+
+## Reference images (owner rule, Dec 16 2026)
+- `refs/characters/*.png` model sheets come from `python3 tools/refsheets.py` (re-run for changed/new cast modules).
+- `refs/episodes/<ep>.md`: each real subject, the details the drawing must get right, and the reference pages.
+- Open the sheets for everything in an episode before building it. No photo, trace or logo ever goes into a video.
+
+## Quality review (owner rule, Dec 16 2026)
+- Read `tools/QA.md` first. After the final mux: `python3 tools/qa_frames.py <mp4> out/<ep> <ep module>`; view every
+  overview/events grid; read report.txt (A/V length, blackdetect, freezedetect, jumps); fix, re-render, repeat until clean.
+  Record `review: pass (fixed: ...)` per episode and add new kinds of break to tools/QA.md.
 
 ## Upload and post
 1. Commit the MP4 to `videos/` and push to `main`.

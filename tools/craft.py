@@ -223,9 +223,13 @@ def motes(d, t, seed=3, n=14, area=(0, 200, 1080, 1400), col=(255, 250, 220), dr
     """drifting dust/pollen specks so nothing is ever fully static."""
     x0, y0, x1, y1 = area
     for i in range(n):
-        x = x0 + (rnd(seed, i) * (x1 - x0) + t * drift * (0.5 + rnd(seed, i + 50))) % (x1 - x0)
-        y = y0 + (rnd(seed, i + 9) * (y1 - y0) + 12 * math.sin(t * 0.9 + i)) % (y1 - y0)
-        r = 3 + 4 * rnd(seed, i + 3)
+        ux = ((rnd(seed, i) * (x1 - x0) + t * drift * (0.5 + rnd(seed, i + 50))) % (x1 - x0)) / (x1 - x0)
+        uy = ((rnd(seed, i + 9) * (y1 - y0) + 12 * math.sin(t * 0.9 + i)) % (y1 - y0)) / (y1 - y0)
+        x, y = x0 + ux * (x1 - x0), y0 + uy * (y1 - y0)
+        # QA Dec 19 2026: shrink to nothing at the wrap edges so a speck never pops from one side to the other
+        r = (3 + 4 * rnd(seed, i + 3)) * min(1.0, 8 * min(ux, 1 - ux), 8 * min(uy, 1 - uy))
+        if r < 0.5:
+            continue
         d.ellipse([S(x - r), S(y - r), S(x + r), S(y + r)], fill=col)
 
 
