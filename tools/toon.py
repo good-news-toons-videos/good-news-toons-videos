@@ -91,6 +91,8 @@ def caption_chunks(lines, starts, durs, max_words=4):
         words = text.split()
         chunks, cur = [], []
         for w_ in words:
+            if max_words <= 3 and cur and len(" ".join(cur + [w_])) > 21:   # Dec 26 2026: long words get their own chunk (captions stay one size)
+                chunks.append(" ".join(cur)); cur = []
             cur.append(w_)
             if len(cur) >= max_words or w_.endswith((".", ",", "!", "?")):
                 chunks.append(" ".join(cur)); cur = []

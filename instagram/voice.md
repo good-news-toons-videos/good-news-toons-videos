@@ -61,6 +61,9 @@ and offer to save a copy there.
   **Re-measured 2026-12-19 (ep032-ep038, 7 voiceovers): 1,101 words / 463.8 s of trimmed speech = 142 wpm
   (range 128-160; number-heavy scripts ran slowest). Use `beats.py --wpm 142`.** 912-919-character scripts ran long
   (~72 s of speech); aim 860-900 characters.
+  **Re-measured 2026-12-26 (ep039-ep045, 7 voiceovers): 1,140 words / 446.7 s of trimmed speech = 153 wpm
+  (range 135-166; number-heavy scripts slowest). Use `beats.py --wpm 153`.** 869-916-character scripts landed at
+  65.6-73.3 s with pauses, no re-reads.
 - **Length:** every episode is 65-75 seconds (never 61 or under) so it
   qualifies for TikTok Creator Rewards. This overrides the pack's generic
   "15-45 seconds" advice. Use `beats.py --target 70`.

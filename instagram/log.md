@@ -23,3 +23,10 @@
 | 2026-12-12 | ep029 | #23 The Statistic | 47.6 | This snake waited 57 years. |
 | 2026-12-12 | ep030 | #21 Mid-Sentence Start | 44.4 | These elephants wouldn't stop calling. |
 | 2026-12-12 | ep031 | #17 Head To Head | 59.6 | Texas just beat California at solar. |
+| 2026-12-26 | ep039 | #24 The Reveal | 47.0 | This Christmas delivery was a 13-pound hippo! |
+| 2026-12-26 | ep040 | #16 The Verbatim Question | 39.2 | What was on the floor of Aristotle's school? |
+| 2026-12-26 | ep041 | #24 The Reveal | 47.6 | Hubble just found two eggs in space. |
+| 2026-12-26 | ep042 | #23 The Statistic | 59.6 | Only 11 of these bees had ever been collected. |
+| 2026-12-26 | ep043 | #16 The Verbatim Question | 50.6 | What if one dollar could erase a hundred dollars of debt? |
+| 2026-12-26 | ep044 | #23 The Statistic | 47.0 | Malaria hit this kingdom nearly 40,000 times in 1994. |
+| 2026-12-26 | ep045 | #13 Before And After | 59.6 | This wolf lost a leg. Look at him now. |

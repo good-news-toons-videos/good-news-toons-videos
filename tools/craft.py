@@ -32,8 +32,9 @@ def cam_move(lt, keys):
     k = keys
     if lt <= k[0][0]:
         c = k[0][1:]
-    elif lt >= k[-1][0]:
+    elif lt >= k[-1][0]:       # Dec 26 2026: keep a slow drift after the last key, so held shots never freeze
         c = k[-1][1:]
+        c = (c[0], c[1], c[2] * (1 + 0.011 * (lt - k[-1][0])))
     else:
         for a, b in zip(k, k[1:]):
             if a[0] <= lt <= b[0]:
@@ -207,7 +208,7 @@ def glow(img, cx, cy, r, col=(255, 236, 160), a=110):
     """soft radial glow (screen-ish) behind a hero subject, cached per size/colour."""
     key = (int(r), col, a)
     if key not in _glow_cache:
-        lay = Image.new("RGBA", (int(S(r * 3.2)), int(S(r * 3.2))), (0, 0, 0, 0))
+        lay = Image.new("RGBA", (int(S(r * 3.2)), int(S(r * 3.2))), col + (0,))   # QA Dec 26 2026: was transparent black, which left a grey halo
         ImageDraw.Draw(lay).ellipse([S(r * 0.6), S(r * 0.6), S(r * 2.6), S(r * 2.6)], fill=col + (a,))
         _glow_cache[key] = lay.filter(ImageFilter.GaussianBlur(S(r * 0.22)))
     lay = _glow_cache[key]

@@ -14,6 +14,20 @@ freezedetect, biggest non-event jumps), fix in code (shared helper first), re-re
 
 | date / ep | break | cause | fix |
 |---|---|---|---|
+| 2026-12-26 ep040-ep045 | a sticker vanished in one frame when the shot switched to the next one | `tag(A) if lt < x else tag(B)` | **fixed in epcommon.tag**: pass `until=x` on A (it shrinks away over 0.15 s) and `after=x` on B |
+| 2026-12-26 ep039-ep045 | after a partial re-render, the cut into the NEXT scene still showed ~8 frames of the old version | scene clip N opens with a crossfade from scene N-1 | **fixed in rerender.sh**: always re-renders the following scene too (and the last one when scene 0 changes) |
+| 2026-12-26 ep045 | transport crate door/walls hid the wolf; "SO. MUCH. LEG." sticker over his ears | tall animal scaled too big for the shot | tall subjects: keep the head below y~620 at the shot's zoom; door slides fully out of frame |
+| 2026-12-26 ep043 | thermometer top behind the second sticker; letter poked out below its envelope | prop height set for one sticker | props top out below y~600 when two stickers stack; clip the letter to the envelope |
+| 2026-12-26 ep044 | mosquito's suitcase over the mascot; bars and window under stickers | paths and heights chosen without the mascot's corner | keep x<330, y>1200 free while the mascot is on; bars <= 520 px tall |
+| 2026-12-26 ep039 | "Me time" sign covered the hippo; house door hidden | all three centred on x=640 | sign left, subject right |
+| 2026-12-26 ep040 | brush sat half off the right edge after the sweep, then cut out | brush position stopped at the edge of the frame | extra travel over the last 15% so it leaves the frame before it stops being drawn |
+| 2026-12-26 ep041 | swan's head went behind its own sticker while it sat down | start pose too high | keep moving heads below y~480 at the shot's zoom |
+| 2026-12-26 ep041 | frEGG dissolve showed plain circles instead of the character | the gas was faked with ellipses | cross-dissolve two full drawings (before / after) and add drifting puffs on top |
+| 2026-12-26 ep039 | grey halo around glows | `craft.glow` layer was transparent BLACK, so the blur darkened its edge | **fixed in craft.glow**: transparent layer in the glow's own colour |
+| 2026-12-26 ep039-ep041 | held shots froze after the camera's last key | `cam_move` stopped at the last key | **fixed in craft.cam_move**: slow drift continues after the last key |
+| 2026-12-26 ep041 | three long words in one caption chunk made the text tiny | chunks were cut by word count only | **fixed in toon.caption_chunks**: max ~21 characters per chunk |
+| 2026-12-26 ep042/ep045 | foreground grass ended in one flat line under the captions | every blade rooted at the same y | `epcommon.grass_blades` (staggered roots, far blades first) |
+| 2026-12-26 ep039 | long month names ran past the calendar header | fixed font size | **fixed in epcommon.calendar**: header text shrinks to fit |
 | 2026-12-19 ep034/ep036 | hearts invisible (porch scene, family scene, US map, warehouse + truck signs) | `toon.draw_heart(d, x, y, s)` takes a **pixel radius**, not a scale; 0.25-1.0 drew ~1 px | pass a radius in px (20-60); noted in cast_food |
 | 2026-12-19 ep036 | hook frame 0 had no subject (truck still off screen) | truck entered from x=1250 | start moves already inside the frame on frame 0 (playbook: subject in motion on frame 0) |
 | 2026-12-19 ep036 | gift pile / food-bank grid items popped in at full size | drawn as soon as their index was reached | scale each new item with `pop(prog(...))` |

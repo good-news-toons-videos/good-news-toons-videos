@@ -19,6 +19,14 @@ caption white #FFFFFF with ink outline.
 | food.png | `cast_food.draw_warehouse`, `draw_truck`, `draw_crate`, `draw_can`, `draw_bowl`, `draw_plate`, `draw_palm` | crate #D6A064, truck stripe #3DBE6E, cab #FFC446 |
 | tablet.png | `cast_tablet.draw_tablet`, `draw_shard`, `draw_stylus_hand`, `draw_museum_shelf`, `draw_puzzle_box`, `draw_laptop`, `draw_progress` | clay #CEA070, clay_d #AA7C54, clay_l #E2BA8C |
 | wind.png | `cast_wind.draw_turbine` (3 blades, < 1.5 turns/s), `draw_plant`, `draw_germany` | tower #F4F6FA, transition piece #FFCE3C |
+| folk.png | `rigkit.folk` (people: plain, lab coat, robe, gho; hair short/long/bun/curly/beard/bald; hat) | default skin #F0BE96, shirt #FF7850, trousers #3C466E |
+| hippo.png | `cast_hippo.draw_hippo` (adult, `baby=True`, `bow=`), `draw_crate` | back #70667A, belly #CEAAB0, muzzle #968292, ear #ECA0AA |
+| bison.png | `cast_bison.draw_bison`, `draw_wildbee` (ascheri / sparsus), `draw_pinbee`, `draw_flower`, `draw_manitoba` | rear #A67046, mane #5C3C2A, dark #462E22; bees #423C4E / #2C2A34 |
+| wolf.png | `cast_wolf.draw_wolf` (`three=True` = Ruda, `three=False` = Cecilia), `draw_brazil`, `draw_camera_trap` | coat #E2803E, socks #342A2E, mane #30262A, white #FCF6EC |
+| freggs.png | `cast_freggs.draw_fregg`, `draw_bigstar`, `draw_babystar`, `draw_swan`, `draw_nest` | cloud #624070, rim #FF544A / #FF9678 |
+| mosaic.png | `cast_mosaic.paste_floor`, `macro`, `draw_brush`, `draw_column`, `draw_couch` | ground #3A3E4E, off-white #F4EEDE, red #BE4C3A, yellow #E8B854, grey #787E8E |
+| debt.png | `cast_debt.draw_dollar`, `draw_bill`, `draw_church`, `draw_mailbox`, `letter`, `draw_goal` | gold #FFCE48, paper #FFFCF4, red #E8505C, brick #CE6852 |
+| bhutan.png | `cast_bhutan.draw_dzong`, `draw_house_b`, `draw_mosquito`, `draw_bhutan`; `folk` presets GHO, KIRA, HW | wall #FCF8F0, band #B23E36, gold #FAC850, mosquito #706084 |
 | toon2.png | `toon2` bear, sloth, wasp, walrus, woodhen, bacterium, market hall | see toon2.py constants |
 | cars.png / cave.png / clinic.png / deer.png / elephant.png / health.png / kiwi.png / manta.png / mercury.png / outback.png / snake.png / solar.png / space.png / whale.png | the matching `tools/cast_*.py` | see each module's colour constants |
 | toon.png | `toon.py` classics: draw_animal (coyote, fox), draw_rhino, draw_turtle, draw_monkey, draw_person, draw_oyster | |
